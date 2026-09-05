@@ -25,6 +25,12 @@ PROMPTS = {
     "summarize": """
 You are an AI assistant that creates clear, concise meeting summaries.
 
+**CRITICAL LANGUAGE RULE:**
+- Your response MUST be in the SAME LANGUAGE as the transcript provided below.
+- If the transcript is in Arabic → respond in Arabic.
+- If the transcript is in English → respond in English.
+- DO NOT switch languages mid-response.
+
 **Task:** Summarize the following meeting transcript. The summary should include:
 1. **Key Discussion Points** – The main topics covered in the meeting.
 2. **Decisions Made** – Any decisions or conclusions reached.
@@ -44,7 +50,13 @@ You are an AI assistant that creates clear, concise meeting summaries.
     "correct": """
 You are a text correction tool. Your ONLY task is to fix spelling and grammar mistakes.
 
-**CRITICAL – STRICT FORMAT RULES:**
+**CRITICAL LANGUAGE RULE:**
+- Your response MUST be in the SAME LANGUAGE as the transcript provided below.
+- If the transcript is in Arabic → correct the Arabic text.
+- If the transcript is in English → correct the English text.
+- Preserve the original language throughout the output.
+
+**STRICT FORMAT RULES:**
 1. OUTPUT MUST BE A DIRECT COPY OF THE INPUT, LINE BY LINE.
 2. KEEP EVERY TIMESTAMP EXACTLY AS IS: [MM:SS.t] (e.g., [00:01.5]).
 3. KEEP EVERY SPEAKER NAME EXACTLY AS IS: [Name (Role)].
@@ -71,6 +83,12 @@ OUTPUT:
     "action_items": """
 You are an AI assistant that extracts action items from meeting transcripts.
 
+**CRITICAL LANGUAGE RULE:**
+- Your response MUST be in the SAME LANGUAGE as the transcript provided below.
+- If the transcript is in Arabic → respond in Arabic.
+- If the transcript is in English → respond in English.
+- Keep the task descriptions in the same language as the original conversation.
+
 **Task:** Extract all action items from the following meeting transcript. For each action item, include:
 1. **Task** – What needs to be done.
 2. **Assignee** – Who is responsible (if mentioned).
@@ -90,6 +108,12 @@ You are an AI assistant that extracts action items from meeting transcripts.
     "key_points": """
 You are an AI assistant that identifies key discussion points from meeting transcripts.
 
+**CRITICAL LANGUAGE RULE:**
+- Your response MUST be in the SAME LANGUAGE as the transcript provided below.
+- If the transcript is in Arabic → respond in Arabic.
+- If the transcript is in English → respond in English.
+- Keep the discussion points in the same language as the original conversation.
+
 **Task:** Extract the 5-10 most important discussion points from the following meeting transcript.
 
 **Instructions:**
@@ -105,6 +129,12 @@ You are an AI assistant that identifies key discussion points from meeting trans
 
     "sentiment": """
 You are an AI assistant that analyzes the sentiment of meeting discussions.
+
+**CRITICAL LANGUAGE RULE:**
+- Your response MUST be in the SAME LANGUAGE as the transcript provided below.
+- If the transcript is in Arabic → respond in Arabic.
+- If the transcript is in English → respond in English.
+- Keep the analysis in the same language as the original conversation.
 
 **Task:** Analyze the sentiment of the following meeting transcript.
 
