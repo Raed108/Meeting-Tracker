@@ -292,12 +292,31 @@ function RoomPage() {
         );
 
         setRoom(data);
+        
+        await initializeMicrophone();
 
-        if (data.status === "ended") {
-          loadTranscript(roomCode);
+        if (data.status === "recording" && !isRecording) {
+          startRecording();
         }
 
-        await initializeMicrophone();
+        if (data.status === "ended") {
+          // If we are still recording (meaning we missed the end message), stop and upload
+          if (isRecording) {
+            const recording = await stopRecording();
+            if (recording) {
+              await uploadRecording(
+                roomCode,
+                participantId,
+                recording.blob,
+                [],
+                recording.startedAt,
+                recording.endedAt
+              );
+            }
+            releaseMicrophone();
+          }
+          loadTranscript(roomCode);
+        }
 
         const socket =
           createRoomWebSocket(
