@@ -26,6 +26,7 @@ function RoomPage() {
   const navigate = useNavigate();
   const [room, setRoom] = useState<Room | null>(null);
   const pollingIntervalRef = useRef<number | null>(null);
+  const transcriptPollingIntervalRef = useRef<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [connected, setConnected] = useState(false);
@@ -67,6 +68,38 @@ function RoomPage() {
     }
   }, []);
 
+
+  // ✅ New polling effect
+  useEffect(() => {
+    const shouldPoll =
+      room?.status === "ended" &&
+      transcriptSegments.length === 0 &&
+      !transcriptLoading;
+
+    if (shouldPoll) {
+      if (transcriptPollingIntervalRef.current) {
+        clearInterval(transcriptPollingIntervalRef.current);
+        transcriptPollingIntervalRef.current = null;
+      }
+      transcriptPollingIntervalRef.current = window.setInterval(() => {
+        if (roomCode) {
+          loadTranscript(roomCode);
+        }
+      }, 3000);
+    } else {
+      if (transcriptPollingIntervalRef.current) {
+        clearInterval(transcriptPollingIntervalRef.current);
+        transcriptPollingIntervalRef.current = null;
+      }
+    }
+
+    return () => {
+      if (transcriptPollingIntervalRef.current) {
+        clearInterval(transcriptPollingIntervalRef.current);
+        transcriptPollingIntervalRef.current = null;
+      }
+    };
+  }, [room?.status, transcriptSegments.length, transcriptLoading, roomCode, loadTranscript]);
 
   // Polling function to refresh room data
   const refreshRoom = useCallback(async () => {

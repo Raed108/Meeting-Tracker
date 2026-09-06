@@ -143,6 +143,7 @@ async def room_websocket(
                 # Update database
                 room.status = "recording"
                 room.started_at = datetime.utcnow()
+                room.recording_start_at = recording_start_at
 
                 db.commit()
 

@@ -60,6 +60,11 @@ class Room(Base):
         default="none"
     )
 
+    recording_start_at = Column(
+        BigInteger, 
+        nullable=True
+    )
+
     participants = relationship(
         "Participant",
         back_populates="room",

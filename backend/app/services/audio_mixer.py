@@ -33,6 +33,14 @@ def combine_meeting_recordings(room_id: str, db: Session):
         db.commit()
         return
 
+    if room.recording_start_at is not None:
+        meeting_start = room.recording_start_at
+        print(f"🎯 Using room.recording_start_at: {meeting_start}")
+    else:
+        # Fallback to earliest recording start (backward compatibility)
+        meeting_start = min(r.started_at for r in recordings)
+        print(f"⚠️ Using fallback min(started_at): {meeting_start}")
+
     # If only one person, just copy that file
     if len(recordings) == 1:
         src = Path(recordings[0].normalized_path)
@@ -65,9 +73,15 @@ def combine_meeting_recordings(room_id: str, db: Session):
     # Build the filter graph
     # Example: [0:a]adelay=1000|1000[a0];[1:a]adelay=2000|2000[a1];[a0][a1]amix=inputs=2:duration=longest:dropout_transition=2,volume=1.5[out]
     filter_parts = []
+    print(f"🕒 Meeting reference: {meeting_start}")
     for i, rec in enumerate(recordings):
         # Calculate offset from meeting start (in milliseconds)
         offset_ms = int((rec.started_at - meeting_start))
+        print(f"   {rec.participant.name} started at {rec.started_at}, offset: {offset_ms}ms")
+        # offset_ms should be >= 0
+        if offset_ms < 0:
+            print(f"⚠️ Negative offset for recording {rec.id}: {offset_ms}ms, clamping to 0")
+            offset_ms = 0
         filter_parts.append(f"[{i}:a]adelay={offset_ms}|{offset_ms}[a{i}]")
     
     # Amix all streams together
